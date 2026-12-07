@@ -178,14 +178,16 @@ class FORS2ImagingEpoch(ESOImagingEpoch):
                         file_destination = os.path.join(output_dir, "obj_tbls")
                         suffix = "OBJECT_TABLE_SCI_IMG.fits"
                         file_type = "object_table"
-                    elif file_name.upper().endswith("SCIENCE_REDUCED_IMG.fits"):
+                    elif file_name.endswith("SCIENCE_REDUCED_IMG.fits"):
                         file_destination = os.path.join(output_dir, "science")
                         suffix = "SCIENCE_REDUCED_IMG.fits"
                         file_type = "science"
-                    else:
+                    elif file_name.endswith("SOURCES_SCI_IMG.fits"):
                         file_destination = os.path.join(output_dir, "sources")
                         suffix = "SOURCES_SCI_IMG.fits"
                         file_type = "sources"
+                    else:
+                        print("The file matches MJD and object, but is not a recognised product type.")
                 else:
                     if file_name.endswith("PHOT_STARS_PHOTOM.fits"):
                         file_destination = os.path.join(output_dir, "sources")

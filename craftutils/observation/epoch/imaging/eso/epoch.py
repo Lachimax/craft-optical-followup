@@ -277,6 +277,7 @@ class ESOImagingEpoch(ImagingEpoch):
         self.frames_reduced = {}
         self.frames_esoreflex_backgrounds = {}
 
+        one_layer = False
         # Check for alternate directory.
         if "alternate_dir" in kwargs and isinstance(kwargs["alternate_dir"], str):
             eso_dir = kwargs["alternate_dir"]
@@ -463,24 +464,25 @@ class ESOImagingEpoch(ImagingEpoch):
             u.mkdir_check(fil_path_back)
             u.mkdir_check(fil_path_science)
 
-            if self.old_pipeline():
+            if False: # self.old_pipeline():
+                ext = 0
                 if not edged:
                     # Find borders of noise frame using backgrounds.
                     # First, make sure that the background we're using is for the top chip.
                     i = 0
                     img = self.frames_esoreflex_backgrounds[fil][i]
-                    while img.extract_chip_number() != 1:
-                        u.debug_print(1, i, img.extract_chip_number())
+                    while img.extract_chip_number(ext=ext) != 1:
+                        u.debug_print(1, i, img.extract_chip_number(ext=ext))
                         i += 1
                         img = self.frames_esoreflex_backgrounds[fil][i]
-                    up_left, up_right, up_bottom, up_top = detect_edges(img.path)
+                    up_left, up_right, up_bottom, up_top = detect_edges(img.path, ext=ext)
                     # Ditto for the bottom chip.
                     i = 0
                     img = self.frames_esoreflex_backgrounds[fil][i]
-                    while img.extract_chip_number() != 2:
+                    while img.extract_chip_number(ext=ext) != 2:
                         i += 1
                         img = self.frames_esoreflex_backgrounds[fil][i]
-                    dn_left, dn_right, dn_bottom, dn_top = detect_edges(img.path)
+                    dn_left, dn_right, dn_bottom, dn_top = detect_edges(img.path, ext=ext)
                     up_left = up_left + 5
                     up_right = up_right - 5
                     up_top = up_top - 5
@@ -502,27 +504,28 @@ class ESOImagingEpoch(ImagingEpoch):
 
                 edged = True
 
-            for i, frame in enumerate(self.frames_esoreflex_backgrounds[fil]):
-                if self.is_excluded(frame):
-                    continue
-                new_path = os.path.join(
-                    fil_path_back,
-                    frame.filename.replace(".fits", "_trim.fits")
-                )
-                if not self.quiet:
-                    print(f'Trimming {i} {frame}')
-
-                # Split the files into upper CCD and lower CCD
-                if frame.extract_chip_number() == 1:
-                    frame.trim(left=up_left, right=up_right, top=up_top, bottom=up_bottom, output_path=new_path)
-                elif frame.extract_chip_number() == 2:
-                    frame.trim(left=dn_left, right=dn_right, top=dn_top, bottom=dn_bottom, output_path=new_path)
-                else:
-                    raise ValueError('Invalid chip ID; could not trim based on upper or lower chip.')
+            # for i, frame in enumerate(self.frames_esoreflex_backgrounds[fil]):
+            #     if self.is_excluded(frame):
+            #         continue
+            #     new_path = os.path.join(
+            #         fil_path_back,
+            #         frame.filename.replace(".fits", "_trim.fits")
+            #     )
+            #     if not self.quiet:
+            #         print(f'Trimming {i} {frame}')
+            #
+            #     # Split the files into upper CCD and lower CCD
+            #     if frame.extract_chip_number() == 1:
+            #         frame.trim(left=up_left, right=up_right, top=up_top, bottom=up_bottom, output_path=new_path)
+            #     elif frame.extract_chip_number() == 2:
+            #         frame.trim(left=dn_left, right=dn_right, top=dn_top, bottom=dn_bottom, output_path=new_path)
+            #     else:
+            #         raise ValueError('Invalid chip ID; could not trim based on upper or lower chip.')
 
             # Repeat for science images
 
             for i, frame in enumerate(self.frames_reduced[fil]):
+                print(f'Trimming {i} {frame}')
                 if self.is_excluded(frame):
                     continue
                 # Split the files into upper CCD and lower CCD
@@ -541,6 +544,11 @@ class ESOImagingEpoch(ImagingEpoch):
 
                 frame.write_fits_file()
 
+                if self.old_pipeline():
+                    ext = 0
+                else:
+                    ext = 1
+
                 if frame.extract_chip_number() == 1:
                     trimmed = frame.trim(
                         left=up_left,
@@ -548,7 +556,7 @@ class ESOImagingEpoch(ImagingEpoch):
                         top=up_top,
                         bottom=up_bottom,
                         output_path=new_path,
-                        ext=1
+                        ext=ext
                     )
                     self.add_frame_trimmed(trimmed)
 
@@ -559,7 +567,7 @@ class ESOImagingEpoch(ImagingEpoch):
                         top=dn_top,
                         bottom=dn_bottom,
                         output_path=new_path,
-                        ext=1
+                        ext=ext
                     )
                     self.add_frame_trimmed(trimmed)
 

@@ -135,7 +135,7 @@ class FORS2Image(ESOImagingImage):
         self.other_chip = None
         self.chip_number = None
 
-    def extract_chip_number(self, ext: int = 1):
+    def extract_chip_number(self, ext: int = 0):
         chip_string = self.extract_header_item(key='HIERARCH ESO DET CHIP1 ID', ext=ext)
         chip = 0
         if chip_string == 'CCID20-14-5-3':
