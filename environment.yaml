@@ -9,14 +9,17 @@ dependencies:
   - astromatic-source-extractor
   - astromatic-psfex
   - astrometry
-  - astropy
+  - astropy>=8
   - astroquery
   - ccdproc
+  - cgi
   - cmasher
+  - legacy-cgi
 #  - libgsl>=2.7
   - matplotlib
   - numpy
   - photutils
+  - psfex
   - PyYAML
   - reproject
   - requests
