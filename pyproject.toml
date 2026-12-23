@@ -27,6 +27,6 @@ license-files = ["LICENSE.md"]
 description = "Pipelines and other tools, initially intended for conducting optical followup of fast radio bursts."
 readme = "README.md"
 [tool.setuptools]
-packages = ["craftutils"]
+packages = ["craftutils*"]
 [project.scripts]
 craft_optical_followup = "craftutils.craft_optical_pipeline:parse_args"

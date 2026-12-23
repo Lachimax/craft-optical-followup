@@ -7,6 +7,8 @@
 # Code by Lachlan Marnoch, 2021
 import os
 
+from craftutils.observation import field as fld
+
 import craftutils.observation.field as fld
 import craftutils.observation.epoch as ep
 import craftutils.params as p
