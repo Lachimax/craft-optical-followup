@@ -622,9 +622,10 @@ def latex_setup(
         use_tex: bool = True,
         **kwargs
 ):
-    from distutils.spawn import find_executable
+    import shutil
+    latex_path = shutil.which("latex")
 
-    if not find_executable("latex"):
+    if latex_path is None:
         use_tex = False
 
     if "font.serif" not in kwargs:

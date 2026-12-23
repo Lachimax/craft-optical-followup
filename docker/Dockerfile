@@ -1,9 +1,14 @@
-FROM python:3.12
+ARG GIT_BRANCH="development"
+
+FROM python:3.15.3
 WORKDIR /
 
 # Install the package
-ADD https://github.com/Lachimax/craft-optical-followup.git /craft-optical-followup/
+ADD https://github.com/Lachimax/craft-optical-followup.git#development /craft-optical-followup/
+# ADD ./* /craft-optical-followup/ 
 WORKDIR /craft-optical-followup/
 RUN pip install . -r requirements.txt
 
-# CMD ls -a craft-optical-followup/*
+# CMD ["ls", "-a", "/craft-optical-followup/*"]
+WORKDIR /
+CMD ["sleep", "infinity"]

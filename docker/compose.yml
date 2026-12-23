@@ -1,0 +1,19 @@
+name: craftpipe
+
+services:
+  craft-optical-followup:
+    build: .
+    container_name: craft-optical-followup
+    image: craft-optical-followup:latest
+    restart: unless-stopped
+    environment:
+      - CRAFT_PIPELINE_DIR=/app
+      - CRAFT_PIPELINE_CONFIG=/app/config/config.yaml
+      - CRAFT_PIPELINE_LOG_LEVEL=INFO
+      - CRAFT_PIPELINE_LOG_FILE=/app/logs/craft-optical-followup.log
+    # volumes:
+    #   - ./config:/app/config
+    #   - ./logs:/app/logs
+    #   - ./data:/app/data
+    # ports:
+    #   - "8080:8080"

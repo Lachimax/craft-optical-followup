@@ -1,16 +1,33 @@
-astroalign>=2.4
-astropy>=5.0
-astroquery>=0.4
-ccdproc>=2.3
-cmasher>=1.6
-matplotlib>=3.0
+# astroalign>=2.4
+# astropy>=8.0
+# astroquery>=0.4
+# ccdproc>=2.3
+# cmasher>=1.6
+# distutils
+# matplotlib>=3.0
+# legacy-cgi
+# numpy>=2.0
+# photutils>=1.5
+# PyYAML>=5.3
+# reproject>=0.9.1
+# requests
+# urllib3==2.5.0
+# sep>=1.0
+# tqdm>=4.62
+# importlib_resources>=7
+astroalign
+astropy
+astroquery
+ccdproc
+cmasher
+matplotlib
 legacy-cgi
-numpy>=1.23
-photutils>=1.5
-PyYAML>=5.3
-reproject>=0.9.1
+numpy
+photutils
+PyYAML
+reproject
 requests
-urllib3==2.5.0
-sep>=1.0
-tqdm>=4.62
-importlib_resources>=7
+urllib3
+sep
+tqdm
+importlib_resources

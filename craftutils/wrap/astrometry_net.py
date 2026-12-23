@@ -1,6 +1,5 @@
 import os
 
-from distutils.spawn import find_executable
 
 import astropy.units as units
 from astropy.coordinates import SkyCoord
@@ -20,9 +19,9 @@ def add_index_directory(path: str):
     :param path:
     :return:
     """
-    try:
-        bin_path = os.path.dirname(find_executable("astrometry-engine"))
-    except TypeError:
+    import shutil
+    astrom_path = shutil.which("astrometry-engine")
+    if astrom_path is None:
         raise FileNotFoundError("astrometry-engine is not installed")
     cfg_path = os.path.abspath(os.path.join(bin_path, "..", "etc", "astrometry.cfg"))
     line = f"add_path {path}\n"
