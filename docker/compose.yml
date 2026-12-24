@@ -15,6 +15,8 @@ services:
       - ${DATA_DIR}:/root/data
       - ${PARAM_DIR}:/root/param
       - ./config.yaml:/root/.craftutils/config.yaml
+      - ${ESOREFLEX_DIR}:/root/esoreflex/
+      - ${ESODATA_DIR}:/root/esodata/
     env_file:
       - .env
     # ports:

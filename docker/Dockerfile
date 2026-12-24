@@ -9,17 +9,22 @@ WORKDIR /root/
 RUN conda create -f environment.yaml
 RUN conda clean --all --yes
 RUN conda config --set default_activation_env cof
-# RUN conda init
-# RUN conda activate cof
+ENV PATH="/opt/miniconda3/envs/cof/bin:${PATH}"
+
+RUN apt update && apt install -y montage
 
 # Install the package
 ADD https://github.com/Lachimax/craft-optical-followup.git#container /root/craft-optical-followup/
 WORKDIR /root/craft-optical-followup/
-RUN pip install .
+RUN conda run --no-capture-output -n cof python -m pip install .
 WORKDIR /root/
 COPY ./docker/config.yaml /root/.craftutils/config.yaml
 RUN mkdir /root/data
 RUN mkdir /root/param
+RUN mkdir /root/esoreflex
+RUN mkdir /root/esodata
+RUN mkdir /root/esodata/input
+RUN mkdir /root/esodata/output
 
 # CMD ["ls", "-a", "/craft-optical-followup/*"]
 WORKDIR /root/
