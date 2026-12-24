@@ -12,7 +12,8 @@ services:
     #   - CRAFT_PIPELINE_LOG_LEVEL=INFO
     #   - CRAFT_PIPELINE_LOG_FILE=/app/logs/craft-optical-followup.log
     volumes:
-      - ~/Data:/data
-      - ~/home/lachlan/Projects/astronomy/PyCRAFT/param/:/param
+      - ${DATA_DIR}:/root/data
+      - ${PARAM_DIR}:/root/param
+      - ./config.yaml:/root/.craftutils/config.yaml
     # ports:
     #   - "8080:8080"

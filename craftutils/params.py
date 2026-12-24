@@ -287,7 +287,7 @@ if "furby_dir" in config:
 data_dir = config["top_data_dir"]
 if data_dir is None:
     warnings.warn(
-        f"data_dir has not been set in config file. Set it with craftutils.params.set_data_dir() or "
+        f"top_data_dir has not been set in config file. Set it with craftutils.params.set_data_dir() or "
         f"by editing the config file at {config_file}"
     )
 
@@ -950,16 +950,17 @@ def keys():
     :return:
     """
     key_path = os.path.join(param_dir, "keys.json")
+    param_path = os.path.join(param_dir, "keys.json")
     if os.path.isfile(key_path):
         return load_json(key_path)
     else:
 
-        print(f"No keys.json found in param_path={param_dir}. Creating a template now.")
+        print(f"No keys.json found in param_path={param_path}. Creating a template now.")
         template_path = os.path.join(get_project_path(), 'craftutils', 'param', 'keys.json')
         print(template_path)
-        print(param_dir)
+        print(param_path)
         shutil.copyfile(
-            template_path, param_dir
+            template_path, param_path
         )
         return load_json(key_path)
 
