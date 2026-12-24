@@ -1,15 +1,23 @@
-ARG GIT_BRANCH=development
+# ARG GIT_BRANCH="container"
 
-FROM python:3.15.3
-WORKDIR /
+FROM anaconda/miniconda:26.9.4
+
+ENV CONDA_PLUGINS_AUTO_ACCEPT_TOS=true
+
+COPY ./environment.yaml /root/environment.yaml
+WORKDIR /root/
+RUN conda create -f environment.yaml
+RUN conda clean --all --yes
+RUN conda config --set default_activation_env cof
+# RUN conda init
+# RUN conda activate cof
 
 # Install the package
 ADD https://github.com/Lachimax/craft-optical-followup.git#container /root/craft-optical-followup/
-# ADD ./* /craft-optical-followup/ 
 WORKDIR /root/craft-optical-followup/
-RUN pip install . -r requirements.txt
+RUN pip install .
 WORKDIR /root/
-COPY ./config.yaml /root/.craftutils/config.yaml
+COPY ./docker/config.yaml /root/.craftutils/config.yaml
 RUN mkdir /root/data
 RUN mkdir /root/param
 
