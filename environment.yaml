@@ -4,7 +4,7 @@ channels:
   - astropy
   - conda-forge
 dependencies:
-  - python>=3.5
+  # - python>=3.5
   - astroalign
   - astromatic-source-extractor
   - astromatic-psfex
@@ -14,7 +14,7 @@ dependencies:
   - ccdproc
   - cgi
   - cmasher
-  - distutils
+  # - distutils
   - legacy-cgi
 #  - libgsl>=2.7
   - matplotlib

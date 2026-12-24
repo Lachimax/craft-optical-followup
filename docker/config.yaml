@@ -1,3 +1,3 @@
 {eso_install_dir: null, esoreflex_input_dir: null, esoreflex_output_dir: null, fors2_pipeline_ver: 5.8.7,
-  furby_dir: null, param_dir: /root/param/, publications_output_dir: /root/Data/publications/,
-  table_dir: null, top_data_dir: /root/data/}
+  furby_dir: null, param_dir: /root/param/, publications_output_dir: /root/data/publications/,
+  table_dir: /root/data/tables/, top_data_dir: /root/data/}

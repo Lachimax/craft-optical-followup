@@ -15,5 +15,7 @@ services:
       - ${DATA_DIR}:/root/data
       - ${PARAM_DIR}:/root/param
       - ./config.yaml:/root/.craftutils/config.yaml
+    env_file:
+      - .env
     # ports:
     #   - "8080:8080"
